@@ -50,7 +50,7 @@ flayre.ai/
 | Database | Supabase (Postgres + Auth) |
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS v4 |
 | Icons | Lucide React |
-| AI (Cloud) | OpenRouter (bytedance-seed/seed-1.6-flash) |
+| AI (Cloud) | Google GenAI (`gemini-3.5-flash-lite`) |
 | AI (Local) | Ollama (optional, qwen3-vl) |
 | Deployment | Render (backend) + Vercel (frontend) |
 
@@ -133,11 +133,10 @@ ENVIRONMENT=development          # development | staging | production
 DEBUG=false
 FRONTEND_URL=http://localhost:3000
 
-# AI — OpenRouter (cloud)
-OPENROUTER_API_KEY=sk-or-v1-xxx
-PRIMARY_MODEL=bytedance-seed/seed-1.6-flash
-FAST_MODEL=bytedance-seed/seed-1.6-flash
-VISION_MODEL=bytedance-seed/seed-1.6-flash
+# AI — Google GenAI (cloud)
+AI_PROVIDER=gemini
+GEMINI_API_KEY=your-gemini-api-key
+VISION_MODEL=gemini-3.5-flash-lite
 
 # AI — Ollama (optional, local)
 USE_OLLAMA=false

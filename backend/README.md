@@ -31,7 +31,7 @@ backend/
 │   └── services/
 │       └── ai/                  # AI service layer (Vision LLM & prompt engineering)
 │           ├── prompts.py       # Structured JSON prompts for conversation analysis
-│           └── vision.py        # OpenRouter / Ollama Vision AI orchestrator
+│           └── vision.py        # Google GenAI / Ollama Vision AI orchestrator
 ├── .env.example                 # Template environment variables configuration
 ├── Procfile                     # Process file for Heroku / containerized platforms
 ├── render.yaml                  # Infrastructure-as-code for Render.com deployment
@@ -63,7 +63,7 @@ pip install -r requirements.txt
 
 ```bash
 cp .env.example .env
-# Edit .env with your Supabase, OpenRouter/Ollama, and Razorpay credentials
+# Edit .env with your Supabase, Google GenAI/Ollama, and Razorpay credentials
 ```
 
 ### 4. Start Development Server
@@ -127,7 +127,7 @@ All application endpoints are versioned and prefixed with `/api/v1`.
 
 ## 🤖 AI Vision Pipeline
 
-1. **Vision Analysis**: Processes chat screenshot through a Vision LLM (`bytedance-seed/seed-1.6-flash` on OpenRouter, or `qwen3-vl` on Ollama).
+1. **Vision Analysis**: Processes chat screenshot through a Vision LLM (`gemini-3.5-flash-lite` via Google GenAI SDK, or `qwen3-vl` on Ollama).
 2. **Context & Emotion Detection**: Extracts conversation tone, emotional stance, urgency, key topics, and relationship dynamics.
 3. **Visual Intelligence**: Identifies emojis, stickers, GIFs, images, and reactions within the chat bubbles.
 4. **Tri-Tone Response Generation**: Produces 3 distinct reply options:
@@ -145,8 +145,9 @@ All application endpoints are versioned and prefixed with `/api/v1`.
 | `ENVIRONMENT` | No | `development` | `development` / `staging` / `production` |
 | `DEBUG` | No | `false` | Enables `/docs` (Swagger UI) and `/redoc` |
 | `FRONTEND_URL` | No | `http://localhost:3000` | Frontend origin for CORS |
-| `OPENROUTER_API_KEY` | Yes | — | API key for OpenRouter AI models |
-| `VISION_MODEL` | No | `bytedance-seed/seed-1.6-flash` | Vision model identifier |
+| `AI_PROVIDER` | No | `gemini` | Cloud AI provider (`gemini` / `google_genai` / `openrouter`) |
+| `GEMINI_API_KEY` | Yes | — | API key for Google GenAI SDK (`google-genai`) |
+| `VISION_MODEL` | No | `gemini-3.5-flash-lite` | Vision model identifier |
 | `USE_OLLAMA` | No | `false` | Enable local or cloud Ollama inference |
 | `SUPABASE_URL` | Yes | — | Supabase project URL |
 | `SUPABASE_KEY` | Yes | — | Supabase anonymous public key |

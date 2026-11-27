@@ -21,10 +21,9 @@ Go to the **Environment** tab and ensure these are set:
 | `ENVIRONMENT` | `production` |
 | `DEBUG` | `false` |
 | `FRONTEND_URL` | `https://flayreai.vercel.app` |
-| `OPENROUTER_API_KEY` | `sk-or-v1-xxx` |
-| `PRIMARY_MODEL` | `bytedance-seed/seed-1.6-flash` |
-| `FAST_MODEL` | `bytedance-seed/seed-1.6-flash` |
-| `VISION_MODEL` | `bytedance-seed/seed-1.6-flash` |
+| `AI_PROVIDER` | `gemini` |
+| `GEMINI_API_KEY` | `your-gemini-api-key` |
+| `VISION_MODEL` | `gemini-3.5-flash-lite` |
 | `SUPABASE_URL` | `https://xxx.supabase.co` |
 | `SUPABASE_KEY` | anon key |
 | `SUPABASE_SERVICE_KEY` | service role key |

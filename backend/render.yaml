@@ -21,14 +21,12 @@ services:
         value: false
       - key: FRONTEND_URL
         sync: false
-      - key: OPENROUTER_API_KEY
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
         sync: false
-      - key: PRIMARY_MODEL
-        value: bytedance-seed/seed-1.6-flash
-      - key: FAST_MODEL
-        value: bytedance-seed/seed-1.6-flash
       - key: VISION_MODEL
-        value: bytedance-seed/seed-1.6-flash
+        value: gemini-3.5-flash-lite
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_KEY

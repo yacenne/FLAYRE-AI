@@ -25,7 +25,7 @@ async def lifespan(app: FastAPI):
     Application lifespan events.
     """
     logger.info(f"Starting {settings.app_name} v{settings.app_version} in [{settings.environment}] mode")
-    logger.info(f"AI Vision Model: {settings.vision_model} (Ollama: {settings.use_ollama})")
+    logger.info(f"AI Vision Model: {settings.vision_model} (Provider: {settings.ai_provider}, Ollama: {settings.use_ollama})")
     yield
     logger.info("Shutting down flayre.ai API")
 
